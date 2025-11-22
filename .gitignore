@@ -45,12 +45,13 @@ cache/
 *.cache
 __pycache__/
 
-# Data
+# Data files (but not quant_finance source modules)
 *.csv
 *.parquet
 *.h5
 *.hdf5
-data/
+/data/
+!quant_finance/data/
 
 # Logs
 logs/
@@ -67,8 +68,9 @@ coverage.xml
 evaluations/
 *.eval.json
 
-# Models
-models/
+# Model weights (but not quant_finance source modules)
+/models/
+!quant_finance/models/
 *.pt
 *.pth
 *.onnx
