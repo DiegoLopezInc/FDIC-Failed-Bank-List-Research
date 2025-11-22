@@ -1,4 +1,61 @@
-pandas
-streamlit
-requests
-numpy
+# Core Dependencies
+pandas>=2.0.0
+numpy>=1.24.0
+scipy>=1.10.0
+
+# Data Acquisition
+requests>=2.31.0
+
+# FRED API
+fredapi>=0.5.0
+
+# Visualization
+streamlit>=1.28.0
+matplotlib>=3.7.0
+seaborn>=0.12.0
+plotly>=5.17.0
+
+# LLM Integration
+google-generativeai>=0.3.0  # Gemini
+transformers>=4.35.0  # HuggingFace
+torch>=2.0.0  # PyTorch for transformers
+sentence-transformers>=2.2.0  # Embeddings
+huggingface-hub>=0.19.0  # HF API
+
+# Configuration
+pyyaml>=6.0.1
+python-dotenv>=1.0.0
+
+# Data Storage
+pyarrow>=14.0.0  # For parquet cache
+h5py>=3.10.0  # HDF5 storage
+
+# Testing
+pytest>=7.4.0
+pytest-cov>=4.1.0
+pytest-mock>=3.12.0
+
+# Code Quality
+black>=23.11.0
+flake8>=6.1.0
+mypy>=1.7.0
+isort>=5.12.0
+
+# Documentation
+sphinx>=7.2.0
+sphinx-rtd-theme>=2.0.0
+
+# Optional: Advanced Analytics
+statsmodels>=0.14.0
+scikit-learn>=1.3.0
+cvxpy>=1.4.0  # Portfolio optimization
+
+# Optional: Performance
+numba>=0.58.0
+
+# Optional: Database
+sqlalchemy>=2.0.0
+
+# Development
+jupyter>=1.0.0
+ipykernel>=6.26.0

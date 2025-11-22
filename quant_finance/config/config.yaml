@@ -1,0 +1,108 @@
+# Quantitative Finance ReAG Agent Configuration
+
+# Portfolio Settings
+portfolio:
+  initial_capital: 10000.0
+  currency: USD
+
+# Risk Management
+risk:
+  max_position_size: 0.2  # 20% max per position
+  max_drawdown_threshold: 0.15  # 15% max drawdown
+  kelly_fraction: 0.5  # Half-Kelly for safety
+  stop_loss_atr_multiple: 2.0
+
+# Data Sources
+data_sources:
+  fred:
+    enabled: true
+    cache_ttl: 3600  # 1 hour
+    default_series:
+      - DFF  # Fed Funds Rate
+      - SP500  # S&P 500
+      - VIXCLS  # VIX
+      - UNRATE  # Unemployment
+      - CPIAUCSL  # CPI
+
+  csv:
+    enabled: true
+    cache_ttl: 86400  # 24 hours
+    base_path: ./data
+
+# LLM Configuration
+llm:
+  primary_provider: gemini
+  fallback_providers:
+    - huggingface
+
+  gemini:
+    model: gemini-1.5-pro
+    temperature: 0.7
+    max_tokens: 2048
+
+  huggingface:
+    model: google/flan-t5-base
+    use_api: false  # Use local inference
+    temperature: 0.7
+    max_tokens: 512
+
+  embeddings:
+    model: sentence-transformers/all-MiniLM-L6-v2
+    dimensions: 384
+
+# Agent Configuration
+agent:
+  default_task_type: market_research
+  max_reasoning_steps: 10
+  execution_timeout: 60  # seconds
+
+  graph_configs:
+    drawdown_analysis:
+      nodes:
+        - retrieve_market_data
+        - compute_strategy_params
+        - analyze_drawdown
+        - reason_about_risk
+        - generate_recommendations
+
+    portfolio_optimization:
+      nodes:
+        - retrieve_asset_data
+        - compute_covariance
+        - optimize_portfolio
+        - validate_drawdown
+        - reason_about_allocation
+
+# Evaluation Settings
+evaluation:
+  tinker:
+    enabled: true
+    auto_submit: true
+
+  strategy_criteria:
+    min_sharpe: 1.0
+    max_drawdown: 0.20
+    min_win_rate: 0.50
+
+  agent_criteria:
+    max_execution_time: 60
+    min_reasoning_steps: 1
+
+# Data Pipeline
+pipeline:
+  cache_dir: ./cache
+  parallel_fetch: true
+  retry_attempts: 3
+  timeout: 30
+
+# Logging
+logging:
+  level: INFO
+  format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
+  file: logs/quant_finance.log
+
+# Testing
+testing:
+  seed: 42
+  test_data_dir: ./tests/data
+  generate_reports: true
